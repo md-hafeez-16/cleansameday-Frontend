@@ -1,4 +1,5 @@
 import { FaInstagram } from "react-icons/fa";
+import { CTA_LOCATIONS, phoneLinkProps } from "../utils/tracking";
 import { RiTwitterXFill } from "react-icons/ri";
 import { IoLogoTiktok } from "react-icons/io5";
 import { MdFacebook } from "react-icons/md";
@@ -31,7 +32,7 @@ const Header = () => (
     <div className="max-w-screen-xl mx-auto flex flex-col md:flex-row md:justify-between md:items-center gap-2 text-white py-3 md:py-3.5 text-xs md:text-sm px-4 md:px-6">
       <div className="text-center md:text-left">
         Call us:{" "}
-        <a href="tel:+971549936911" className="hover:text-secondary transition-colors">
+        <a {...phoneLinkProps(CTA_LOCATIONS.HEADER)} className="phone-cta hover:text-secondary transition-colors">
           +971 549 936911
         </a>
         <span className="hidden sm:inline"> | </span>

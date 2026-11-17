@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
 import {
   FaCalendarCheck,
   FaClock,
@@ -16,6 +15,14 @@ import PageShell from "../components/layout/PageShell";
 import SectionHeading from "../components/layout/SectionHeading";
 import { BASE_URL } from "../constants";
 import heroImage from "../assets_optimized/images/servicebg.webp";
+import ThankYouModal from "../components/ThankYouModal";
+import {
+  CTA_LOCATIONS,
+  FORM_NAMES,
+  phoneLinkProps,
+  trackFormSubmit,
+} from "../utils/tracking";
+import { formatBookingDate, formatBookingTime } from "../utils/formatBooking";
 
 const initialFormData = {
   firstName: "",
@@ -40,7 +47,7 @@ const NavBookings = () => {
   const [services, setServices] = useState([]);
   const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState(initialFormData);
-  const navigate = useNavigate();
+  const [confirmed, setConfirmed] = useState(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -74,12 +81,21 @@ const NavBookings = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setSubmitting(true);
 
     try {
       await axios.post(`${BASE_URL}/booking/initiateBooking`, formData);
-      toast.success("Booking confirmed! We'll contact you shortly.");
-      navigate("/service");
+      const selected = services.find((s) => s._id === formData.service);
+      trackFormSubmit(FORM_NAMES.GENERAL_BOOKING, selected?.name);
+      setConfirmed({
+        firstName: formData.firstName,
+        serviceName: selected?.name || selected?.title || "cleaning service",
+        date: formData.bookingDate,
+        time: formData.time,
+      });
+      form.reset();
+      setFormData(initialFormData);
     } catch (error) {
       console.error(error);
       toast.error("Booking failed. Please try again.");
@@ -145,8 +161,8 @@ const NavBookings = () => {
               <div className="content-card bg-white">
                 <p className="text-sm text-gray-500 mb-1">Need help booking?</p>
                 <a
-                  href="tel:+971549936911"
-                  className="flex items-center gap-2 text-primary font-semibold text-lg hover:text-secondary transition-colors"
+                  {...phoneLinkProps(CTA_LOCATIONS.BOOKING_PAGE)}
+                  className="phone-cta flex items-center gap-2 text-primary font-semibold text-lg hover:text-secondary transition-colors"
                 >
                   <FaPhone className="text-secondary" />
                   +971 549 936911
@@ -406,6 +422,27 @@ const NavBookings = () => {
           </div>
         </section>
       </PageShell>
+
+      <ThankYouModal
+        open={!!confirmed}
+        onClose={() => setConfirmed(null)}
+        title={`Thank you, ${confirmed?.firstName || "there"}!`}
+        message={
+          <>
+            Your booking has been created! We&apos;ve received your request for{" "}
+            <strong>{confirmed?.serviceName}</strong> and will reach out soon
+            to confirm your appointment.
+          </>
+        }
+        details={
+          confirmed && (
+            <>
+              <p><strong>Date:</strong> {formatBookingDate(confirmed.date)}</p>
+              <p><strong>Time:</strong> {formatBookingTime(confirmed.time)}</p>
+            </>
+          )
+        }
+      />
     </>
   );
 };

@@ -722,6 +722,9 @@
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import toast from "react-hot-toast";
+import ThankYouModal from "../../../components/ThankYouModal";
+import { FORM_NAMES, trackFormSubmit } from "../../../utils/tracking";
 import useSeo from "../../../hooks/useSeo";
 import SeoHead from "../../../components/SeoHead";
 import PageHero from "../../../components/layout/PageHero";
@@ -751,6 +754,8 @@ const ContactUs = () => {
   const [email, setEmail] = useState("");
   const [address, setAddress] = useState("");
   const [expandedId, setExpandedId] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [sentName, setSentName] = useState(null);
 
   // 🔹 Submit Handler
   const handleSubmit = async (event) => {
@@ -764,6 +769,7 @@ const ContactUs = () => {
       message: address,
     };
 
+    setSubmitting(true);
     try {
       const res = await axios.post(
         "https://cleansameday.com:4000/api/mailsender/sendEmail",
@@ -772,18 +778,21 @@ const ContactUs = () => {
       );
 
       if (res.status === 200) {
-        alert("Email Sent Successfully");
+        trackFormSubmit(FORM_NAMES.CONTACT);
+        setSentName(firstName || "there");
         setFirstName("");
         setLastName("");
         setEmail("");
         setPhone("");
         setAddress("");
       } else {
-        alert("Email Not Sent");
+        toast.error("We couldn't send your message. Please try again.");
       }
     } catch (error) {
       console.error("Error sending email:", error);
-      alert("Email Not Sent");
+      toast.error("We couldn't send your message. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -1029,10 +1038,11 @@ const ContactUs = () => {
                 <div className="flex justify-center text-white space-x-4 mt-6">
                   <button
                     type="submit"
-                    className="relative w-full py-3 px-4 bg-primary text-white rounded-full shadow-md overflow-hidden group"
+                    disabled={submitting}
+                    className="relative w-full py-3 px-4 bg-primary text-white rounded-full shadow-md overflow-hidden group disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     <span className="relative z-10 group-hover:text-black transition duration-300">
-                      Submit
+                      {submitting ? "Sending..." : "Submit"}
                     </span>
                     <div className="absolute inset-0 bg-secondary -translate-x-full transition-transform duration-300 group-hover:translate-x-0"></div>
                   </button>
@@ -1074,6 +1084,13 @@ const ContactUs = () => {
         </div>
       </div>
       </PageShell>
+
+      <ThankYouModal
+        open={!!sentName}
+        onClose={() => setSentName(null)}
+        title={`Thank you, ${sentName}!`}
+        message="Your message has reached us. Our team will get back to you as soon as possible, usually within 24 hours."
+      />
     </>
   );
 };

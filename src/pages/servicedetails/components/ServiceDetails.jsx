@@ -327,6 +327,7 @@ import SeoHead from "../../../components/SeoHead";
 import SeoBody from "../../../components/SeoBody";
 import normalizeSeoUrl from "../../../utils/seoUrl";
 import whatsapp from "../../../assets_optimized/images/whatsaap.webp";
+import { CTA_LOCATIONS, whatsappLinkProps } from "../../../utils/tracking";
 
 // Branded placeholder shown when a service image is missing or fails to load.
 const SmartImage = ({ src, alt, className, onClick }) => {
@@ -560,9 +561,10 @@ const ServiceDetails = () => {
   const sideImages = images.slice(1, 3);
   const openLightbox = (index) => setLightboxIndex(index);
   const closeLightbox = () => setLightboxIndex(null);
-  const whatsappHref = `https://wa.me/+971549936911?text=${encodeURIComponent(
-    `Hi, I'd like to book the "${service.name}" service.`
-  )}`;
+  const whatsappProps = whatsappLinkProps(CTA_LOCATIONS.SERVICE_DETAIL, {
+    serviceName: service.name,
+    message: `Hi, I'd like to book the "${service.name}" service.`,
+  });
 
   // Service description may be plain text/markdown today or rich HTML later.
   const description = service.description || "";
@@ -686,10 +688,8 @@ const ServiceDetails = () => {
               Book Now
             </button>
             <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 w-full py-3 px-4 border border-primary text-primary rounded-xl flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-colors font-medium"
+              {...whatsappProps}
+              className="whatsapp-cta mt-3 w-full py-3 px-4 border border-primary text-primary rounded-xl flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-colors font-medium"
             >
               <FaWhatsapp className="text-lg" /> Enquire on WhatsApp
             </a>

@@ -1,3 +1,5 @@
+import { CTA_LOCATIONS, phoneLinkProps } from "../../../utils/tracking";
+
 const TermsAndConditions = () => {
   return (
     <div className="min-h-screen max-w-7xl mx-auto bg-surface font-marcellus font-medium">
@@ -61,7 +63,7 @@ const TermsAndConditions = () => {
             Email:{" "}
             <a href="mailto:info@cleansameday.com">info@cleansameday.com</a>
             <br />
-            Phone: <a href="tel:+971549936911">+971 549 936911</a>
+            Phone: <a {...phoneLinkProps(CTA_LOCATIONS.TERMS_PAGE)} className="phone-cta">+971 549 936911</a>
           </p>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { CTA_LOCATIONS, phoneLinkProps } from "../utils/tracking";
 import { IoLogoTiktok } from "react-icons/io5";
 import logo from "../assets/images/Samedayfinal.png";
 
@@ -97,7 +98,7 @@ const Footer = () => {
               </a>
             </li>
             <li>
-              <a href="tel:+971549936911" className="hover:text-secondary transition-colors">
+              <a {...phoneLinkProps(CTA_LOCATIONS.FOOTER)} className="phone-cta hover:text-secondary transition-colors">
                 +971 549 936911
               </a>
             </li>

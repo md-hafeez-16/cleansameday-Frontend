@@ -1,22 +1,25 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import { FaArrowRightLong } from "react-icons/fa6";
 import PageHero from "../../components/layout/PageHero";
 import PageShell from "../../components/layout/PageShell";
 import SectionHeading from "../../components/layout/SectionHeading";
 import { BASE_URL } from "../../constants";
 import heroImage from "../../assets_optimized/images/servicebg.webp";
+import ThankYouModal from "../../components/ThankYouModal";
+import { FORM_NAMES, trackFormSubmit } from "../../utils/tracking";
+import { formatBookingDate, formatBookingTime } from "../../utils/formatBooking";
 
 const Booking = () => {
   const { id } = useParams();
   const location = useLocation();
-  const navigate = useNavigate();
   const serviceName = location.state?.service || "Selected Service";
   const [submitting, setSubmitting] = useState(false);
+  const [confirmed, setConfirmed] = useState(null);
 
-  const [formData, setFormData] = useState({
+  const emptyForm = {
     firstName: "",
     lastName: "",
     email: "",
@@ -33,7 +36,8 @@ const Booking = () => {
       landmark: "",
       pinCode: "",
     },
-  });
+  };
+  const [formData, setFormData] = useState(emptyForm);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -56,12 +60,19 @@ const Booking = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setSubmitting(true);
 
     try {
       await axios.post(`${BASE_URL}/booking/initiateBooking`, formData);
-      toast.success("Booking confirmed! We'll contact you shortly.");
-      navigate("/service");
+      trackFormSubmit(FORM_NAMES.SERVICE_BOOKING, serviceName);
+      setConfirmed({
+        firstName: formData.firstName,
+        date: formData.bookingDate,
+        time: formData.time,
+      });
+      form.reset();
+      setFormData(emptyForm);
     } catch (error) {
       console.error(error);
       toast.error("Booking failed. Please try again.");
@@ -268,6 +279,27 @@ const Booking = () => {
           </form>
         </div>
       </section>
+
+      <ThankYouModal
+        open={!!confirmed}
+        onClose={() => setConfirmed(null)}
+        title={`Thank you, ${confirmed?.firstName || "there"}!`}
+        message={
+          <>
+            Your <strong>{serviceName}</strong> booking has been created
+            successfully. Our team will call you shortly to confirm the details.
+          </>
+        }
+        details={
+          confirmed && (
+            <>
+              <p><strong>Service:</strong> {serviceName}</p>
+              <p><strong>Date:</strong> {formatBookingDate(confirmed.date)}</p>
+              <p><strong>Time:</strong> {formatBookingTime(confirmed.time)}</p>
+            </>
+          )
+        }
+      />
     </PageShell>
   );
 };
