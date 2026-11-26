@@ -1,123 +1,49 @@
-// import React from "react";
+import { FiEye, FiTarget, FiAward } from "react-icons/fi";
+import Reveal from "../../../components/motion/Reveal";
+import SectionHeading from "../../../components/layout/SectionHeading";
 
-// const OurVision = () => {
-//   return (
-//     <>
-//       <section class="p-5">
-//         <div class=" md:px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
-//           <div class=" text-center mb-8 lg:mb-10">
-//             <div className="flex justify-center items-center">
-//               <p class="rounded-full text-xl sm:text-xl bg-white p-2 text-primary">
-//                 Our Value
-//               </p>
-//             </div>
-//             <h2 class="mb-4 md:text-4xl text-lg tracking-tight  text-gray-900">
-//               Leading way high standard cleaning solution
-//             </h2>
-//           </div>
-//           <div class="space-y-8 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-12 md:space-y-0">
-//             <div className="text-center bg-white shadow-lg rounded-lg p-6 hover:shadow-xl transition-shadow duration-300 ">
-//               <h3 className="mb-2 text-2xl  text-gray-800">OUR VISION</h3>
-//               <p className="text-gray-600 leading-relaxed">
-//                 Our vision is maintaining a pest-free environment without
-//                 hazarding public health and the ecosystem.
-//               </p>
-//             </div>
+const items = [
+  {
+    icon: FiEye,
+    title: "Our Vision",
+    text: "Our vision is maintaining a pest-free environment without hazarding public health and the ecosystem.",
+  },
+  {
+    icon: FiTarget,
+    title: "Our Mission",
+    text: "Our mission is to provide our clients with the highest level of pest control and cleaning service in a cost-effective manner.",
+  },
+  {
+    icon: FiAward,
+    title: "Our Values",
+    text: "We are committed to excellence through the systematic and disciplined management of our operations.",
+  },
+];
 
-//             <div className="text-center bg-white shadow-lg rounded-lg p-6 hover:shadow-xl transition-shadow duration-300">
-//               <h3 className="mb-4 text-2xl  text-gray-800">OUR MISSION</h3>
-//               <p className="text-gray-600 leading-relaxed">
-//                 Our mission is to provide our clients with the highest level of
-//                 pest control and cleaning service in a cost-effective manner.
-//               </p>
-//             </div>
-
-//             {/* <!-- Other blocks omitted for brevity --> */}
-//             <div className="text-center bg-white shadow-lg rounded-lg p-6 hover:shadow-xl transition-shadow duration-300">
-//               <h3 className="mb-4 text-2xl  text-gray-800">OUR VALUES</h3>
-//               <p className="text-gray-600 leading-relaxed">
-//                 We are committed to excellence through the systematic and
-//                 disciplined management of our operations.
-//               </p>
-//             </div>
-//           </div>
-//         </div>
-//       </section>
-//     </>
-//   );
-// };
-
-// export default OurVision;
-import React, { useEffect } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
-
-const OurVision = () => {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: false,
-      mirror: true,
-      easing: "ease-in-out",
-      delay: 100,
-      anchorPlacement: "center-bottom",
-    });
-  }, []);
-
-  return (
-    <section className="p-5">
-      <div className="md:px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
-        <div className="text-center mb-8 lg:mb-10" data-aos="fade-up">
-          <div className="flex justify-center items-center">
-            <p className="rounded-full text-xl sm:text-xl bg-white p-2 text-primary">
-              Our Value
-            </p>
-          </div>
-          <h2 className="mb-4 md:text-4xl text-lg tracking-tight text-gray-900">
-            Leading the way with high-standard cleaning solutions
-          </h2>
-        </div>
-
-        <div className="space-y-8 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-12 md:space-y-0">
-          <div
-            className="text-center bg-white shadow-lg rounded-lg p-6 hover:shadow-xl transition-shadow duration-300"
-            data-aos="zoom-in"
-            data-aos-delay="200"
+const OurVision = () => (
+  <section className="section bg-surface">
+    <div className="container-x">
+      <SectionHeading
+        eyebrow="Our Value"
+        title="Leading the way with high-standard cleaning solutions"
+      />
+      <div className="grid gap-6 md:grid-cols-3">
+        {items.map(({ icon: Icon, title, text }, i) => (
+          <Reveal
+            key={title}
+            delay={i * 90}
+            className="group card p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/20 hover:shadow-[0_24px_48px_-20px_rgba(47,45,120,0.3)]"
           >
-            <h3 className="mb-2 text-2xl text-gray-800">OUR VISION</h3>
-            <p className="text-gray-600 leading-relaxed">
-              Our vision is maintaining a pest-free environment without
-              hazarding public health and the ecosystem.
-            </p>
-          </div>
-
-          <div
-            className="text-center bg-white shadow-lg rounded-lg p-6 hover:shadow-xl transition-shadow duration-300"
-            data-aos="zoom-in"
-            data-aos-delay="400"
-          >
-            <h3 className="mb-4 text-2xl text-gray-800">OUR MISSION</h3>
-            <p className="text-gray-600 leading-relaxed">
-              Our mission is to provide our clients with the highest level of
-              pest control and cleaning service in a cost-effective manner.
-            </p>
-          </div>
-
-          <div
-            className="text-center bg-white shadow-lg rounded-lg p-6 hover:shadow-xl transition-shadow duration-300"
-            data-aos="zoom-in"
-            data-aos-delay="600"
-          >
-            <h3 className="mb-4 text-2xl text-gray-800">OUR VALUES</h3>
-            <p className="text-gray-600 leading-relaxed">
-              We are committed to excellence through the systematic and
-              disciplined management of our operations.
-            </p>
-          </div>
-        </div>
+            <span className="grid h-12 w-12 place-items-center rounded-lg bg-surface text-xl text-primary transition-all duration-500 group-hover:bg-primary group-hover:text-white">
+              <Icon />
+            </span>
+            <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+            <p className="mt-2 text-slate-600">{text}</p>
+          </Reveal>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default OurVision;

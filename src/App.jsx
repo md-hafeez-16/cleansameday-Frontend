@@ -27,6 +27,7 @@ function App() {
       <Header />
       <NavBar />
 
+      <main id="main" className="min-h-[60vh]">
       <Routes>
         {/* ===== MAIN PAGES ===== */}
         <Route path="/" element={<Home />} />
@@ -63,6 +64,7 @@ function App() {
         {/* ===== SERVICE DETAIL (slug) — must stay LAST among page routes ===== */}
         <Route path="/:serviceSlug" element={<ServiceDetails />} />
       </Routes>
+      </main>
 
       <Footer />
       <WhatsAppFab />

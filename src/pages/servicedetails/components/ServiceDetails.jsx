@@ -1,345 +1,32 @@
 /* eslint-disable react/prop-types */
-// import React, { useEffect, useState } from "react";
-// import { useParams, useNavigate } from "react-router-dom";
-// import axios from "axios";
-// import ReactMarkdown from "react-markdown";
-// import whatsapp from "../../../assets_optimized/images/whatsaap.webp";
-//  // ✅ Import WhatsApp icon
-
-// const ServiceDetails = () => {
-//   const { id } = useParams(); // Get service ID from URL
-//   const navigate = useNavigate();
-//   const [service, setService] = useState(null);
-//   const [loading, setLoading] = useState(true);
-//   const [error, setError] = useState("");
-
-//   useEffect(() => {
-//     const fetchServiceDetails = async () => {
-//       try {
-//         const response = await axios.get(
-//           `https://cleansameday.com:4000/api/service/getServiceById/${id}`
-//         );
-
-//         if (response.data.success && response.data.serviceDoc) {
-//           setService(response.data.serviceDoc);
-//         } else {
-//           setError("Service not found.");
-//         }
-//       } catch (err) {
-//         console.error("Error fetching service:", err);
-//         setError("Failed to load service details.");
-//       } finally {
-//         setLoading(false);
-//       }
-//     };
-
-//     fetchServiceDetails();
-//   }, [id]);
-
-//   if (loading) return <p>Loading service details...</p>;
-//   if (error) return <p className="text-red-500">{error}</p>;
-
-//   return (
-//     <div className="max-w-7xl mx-auto font-marcellus font-medium p-5">
-//       {/* ✅ WhatsApp Floating Button */}
-//       <div className="fixed bottom-5 right-2 z-50">
-//         <a
-//           href="https://wa.me/+971549936911"
-//           target="_blank"
-//           rel="noopener noreferrer"
-//         >
-//           <img
-//             src={whatsapp}
-//             alt="WhatsApp"
-//             className="lg:w-20 lg:h-20 w-16 h-16 shadow-2xl rounded-full"
-//           />
-//         </a>
-//       </div>
-
-//       <div className="mb-5">
-//         <p className="md:text-sm text-xs mb-1">BOOK SERVICE</p>
-//         <h1 className="md:text-3xl text-lg">
-//           Selected Service Booking Details
-//         </h1>
-//       </div>
-
-//       <div className="flex gap-5">
-//         {/* Main Image */}
-//         <img
-//           src={
-//             service.imgUrl && service.imgUrl.length > 0 ? service.imgUrl[0] : ""
-//           }
-//           alt={service.name}
-//           className="w-[70%] h-[150px] md:h-[405px] object-cover rounded-md"
-//         />
-
-//         {/* Secondary Images */}
-//         <div className="flex flex-col gap-5 md:w-[30%]">
-//           <img
-//             src={
-//               service.imgUrl && service.imgUrl.length > 1
-//                 ? service.imgUrl[1]
-//                 : ""
-//             }
-//             alt="Additional View"
-//             className="md:h-48 h-16 object-cover rounded-md"
-//           />
-//           <img
-//             src={
-//               service.imgUrl && service.imgUrl.length > 2
-//                 ? service.imgUrl[2]
-//                 : ""
-//             }
-//             alt="Another View"
-//             className="md:h-48 h-16 object-cover rounded-md"
-//           />
-//         </div>
-//       </div>
-
-//       <div className="py-5">
-//         <div className="flex justify-between">
-//           <h1 className="md:text-2xl text-xl">{service.name}</h1>
-//           <div>
-//             <p className="text-primary text-xl">Price: AED {service.price}</p>
-//             <p className="text-primary text-xl mt-1">
-//               Duration: {service.duration}
-//             </p>
-//           </div>
-//         </div>
-//         <div className="md:text-base text-sm mt-1 font-normal">
-//           <ReactMarkdown>{service.description}</ReactMarkdown>
-//         </div>
-//       </div>
-
-//       <div className="flex justify-center text-white space-x-4 mt-6">
-//         <button
-//           type="submit"
-//           className="w-1/2 py-3 px-4 bg-primary rounded-md text-white shadow-md"
-//           onClick={() =>
-//             navigate(`/bookings/${id}`, { state: { service: service.name } })
-//           }
-//         >
-//           Book Now
-//         </button>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default ServiceDetails;
-
-/*-------------------------------------------------------------------------------------------*/
-// import React, { useEffect, useState } from "react";
-// import { useParams, useLocation, useNavigate } from "react-router-dom";
-// import { Helmet } from "react-helmet";
-// import axios from "axios";
-// import ReactMarkdown from "react-markdown";
-// import whatsapp from "../../../assets_optimized/images/whatsaap.webp";
-// import { redirectMap } from "../../../utils/redirectMap.js";
-
-// const ServiceDetails = () => {
-//   const { id } = useParams();
-//   const location = useLocation();
-//   const navigate = useNavigate();
-
-//   const [service, setService] = useState(null);
-//   const [seo, setSeo] = useState(null);
-//   const [loading, setLoading] = useState(true);
-
-//   const currentPath = location.pathname; // example: /deepservice
-//   const originalSeoUrl = redirectMap[currentPath] || currentPath;
-
-//   // Fetch Service Data
-//   useEffect(() => {
-//     const fetchService = async () => {
-//       try {
-//         let response;
-
-//         // Case 1: /servicedetails/:id
-//         if (id) {
-//           response = await axios.get(
-//             `https://cleansameday.com:4000/api/service/getServiceById/${id}`
-//           );
-//         }
-
-//         // Case 2: /deep-cleaning-services-in-dubai → redirectMap → /servicedetails/:id
-//         if (!id && redirectMap[currentPath]) {
-//           const actualServicePath = Object.keys(redirectMap).find(
-//             (key) => redirectMap[key] === originalSeoUrl
-//           );
-
-//           const serviceId = actualServicePath?.replace("/servicedetails/", "");
-
-//           if (serviceId) {
-//             response = await axios.get(
-//               `https://cleansameday.com:4000/api/service/getServiceById/${serviceId}`
-//             );
-//           }
-//         }
-
-//         if (response?.data?.success) {
-//           setService(response.data.serviceDoc);
-//         }
-//       } catch (error) {
-//         console.error("Service fetch error:", error);
-//       }
-//     };
-
-//     fetchService();
-//   }, [id, currentPath]);
-
-//   // Fetch SEO metadata
-//   useEffect(() => {
-//     const fetchSeo = async () => {
-//       try {
-//         const res = await axios.get(
-//           `http://localhost:4000/api/seo/get?url=${originalSeoUrl}`
-//         );
-//         setSeo(res.data.data);
-//       } catch (err) {
-//         console.error("SEO fetch error:", err);
-//       } finally {
-//         setLoading(false);
-//       }
-//     };
-
-//     fetchSeo();
-//   }, [originalSeoUrl]);
-
-//   if (loading || !service) return <p>Loading...</p>;
-
-//   return (
-//     <div className="max-w-7xl mx-auto font-marcellus font-medium p-5">
-      
-//       {/* 🟢 Dynamic SEO Metadata */}
-//       <Helmet>
-//         <title>{seo?.title || service.name}</title>
-//         <meta
-//           name="description"
-//           content={seo?.description || "Service details"}
-//         />
-//         <meta
-//           name="keywords"
-//           content={seo?.keywords?.join(", ") || ""}
-//         />
-//         <link
-//           rel="canonical"
-//           href={`https://cleansameday.com${originalSeoUrl}`}
-//         />
-//       </Helmet>
-
-//       {/* WhatsApp Floating Button */}
-//       <div className="fixed bottom-5 right-2 z-50">
-//         <a href="https://wa.me/+971549936911" target="_blank" rel="noopener noreferrer">
-//           <img
-//             src={whatsapp}
-//             alt="WhatsApp"
-//             className="lg:w-20 lg:h-20 w-16 h-16 shadow-2xl rounded-full"
-//           />
-//         </a>
-//       </div>
-
-//       <div className="mb-5">
-//         <p className="md:text-sm text-xs mb-1">BOOK SERVICE</p>
-
-//         {/* 🟢 Dynamic H1 */}
-//         <h1 className="md:text-3xl text-lg">
-//           {seo?.h1 || service.name}
-//         </h1>
-//       </div>
-
-//       {/* Images */}
-//       <div className="flex gap-5">
-//         <img
-//           src={service.imgUrl?.[0] || ""}
-//           alt={service.name}
-//           className="w-[70%] h-[150px] md:h-[405px] object-cover rounded-md"
-//         />
-
-//         <div className="flex flex-col gap-5 md:w-[30%]">
-//           <img
-//             src={service.imgUrl?.[1] || ""}
-//             alt=""
-//             className="md:h-48 h-16 object-cover rounded-md"
-//           />
-//           <img
-//             src={service.imgUrl?.[2] || ""}
-//             alt=""
-//             className="md:h-48 h-16 object-cover rounded-md"
-//           />
-//         </div>
-//       </div>
-
-//       {/* Details */}
-//       <div className="py-5">
-//         <div className="flex justify-between">
-//           <h1 className="md:text-2xl text-xl">{service.name}</h1>
-//           <div>
-//             <p className="text-primary text-xl">Price: AED {service.price}</p>
-//             <p className="text-primary text-xl mt-1">
-//               Duration: {service.duration}
-//             </p>
-//           </div>
-//         </div>
-
-//         <div className="md:text-base text-sm mt-1 font-normal">
-//           <ReactMarkdown>{service.description}</ReactMarkdown>
-//         </div>
-//       </div>
-
-//       <div className="flex justify-center text-white mt-6">
-//         <button
-//           className="w-1/2 py-3 px-4 bg-primary rounded-md shadow-md"
-//           onClick={() =>
-//             navigate(`/bookings/${service._id}`, {
-//               state: { service: service.name },
-//             })
-//           }
-//         >
-//           Book Now
-//         </button>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default ServiceDetails;
-
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useLocation, useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import {
-  FaTag,
-  FaRegClock,
-  FaWhatsapp,
-  FaCheckCircle,
-  FaShieldAlt,
-  FaLeaf,
-  FaTimes,
-  FaChevronLeft,
-  FaChevronRight,
-} from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
+import { FiCheck, FiChevronRight, FiClock, FiMaximize2, FiPhoneCall } from "react-icons/fi";
 import { useSeoState } from "../../../hooks/useSeo";
 import useResolvedImages from "../../../hooks/useResolvedImages";
 import SeoHead from "../../../components/SeoHead";
 import SeoBody from "../../../components/SeoBody";
+import ImageLightbox from "../../../components/ImageLightbox";
 import normalizeSeoUrl from "../../../utils/seoUrl";
-import whatsapp from "../../../assets_optimized/images/whatsaap.webp";
-import { CTA_LOCATIONS, whatsappLinkProps } from "../../../utils/tracking";
+import {
+  CTA_LOCATIONS,
+  phoneLinkProps,
+  whatsappLinkProps,
+} from "../../../utils/tracking";
 
-// Branded placeholder shown when a service image is missing or fails to load.
-const SmartImage = ({ src, alt, className, onClick }) => {
+// Neutral placeholder shown when a service image is missing or fails to load.
+const SmartImage = ({ src, alt, className, onClick, eager = false }) => {
   const [failed, setFailed] = useState(!src);
   const clickable = Boolean(onClick && src && !failed);
 
   if (failed) {
     return (
-      <div
-        className={`flex items-center justify-center bg-gradient-to-br from-primary/10 to-secondary/20 text-primary/60 ${className}`}
-      >
-        <span className="px-3 text-center text-xs md:text-sm">{alt}</span>
+      <div className={`flex items-center justify-center bg-[#ECECF6] text-primary/60 ${className}`}>
+        <span className="px-3 text-center text-sm font-medium">{alt}</span>
       </div>
     );
   }
@@ -348,7 +35,9 @@ const SmartImage = ({ src, alt, className, onClick }) => {
     <img
       src={src}
       alt={alt}
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
+      {...(eager ? { fetchpriority: "high" } : {})}
+      decoding="async"
       onClick={onClick}
       onError={() => setFailed(true)}
       className={`${className}${clickable ? " cursor-zoom-in" : ""}`}
@@ -356,129 +45,24 @@ const SmartImage = ({ src, alt, className, onClick }) => {
   );
 };
 
-const ImageLightbox = ({ images, initialIndex, onClose }) => {
-  const scrollRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(initialIndex);
+const perks = [
+  "Trained & vetted professionals",
+  "Eco-friendly products",
+  "Same-day availability",
+  "Re-clean if you're not satisfied (within 24 hours)",
+];
 
-  const scrollToIndex = (index) => {
-    const container = scrollRef.current;
-    if (!container) return;
-    const next = Math.max(0, Math.min(index, images.length - 1));
-    container.scrollTo({
-      left: next * container.clientWidth,
-      behavior: "smooth",
-    });
-    setActiveIndex(next);
-  };
-
-  const goPrev = () => scrollToIndex(activeIndex - 1);
-  const goNext = () => scrollToIndex(activeIndex + 1);
-
-  useEffect(() => {
-    document.body.style.overflow = "hidden";
-
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft") goPrev();
-      if (e.key === "ArrowRight") goNext();
-    };
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [onClose, activeIndex, images.length]);
-
-  useEffect(() => {
-    const container = scrollRef.current;
-    if (!container) return;
-
-    const slide = container.children[initialIndex];
-    if (slide) {
-      slide.scrollIntoView({ inline: "start", block: "nearest" });
-    }
-    setActiveIndex(initialIndex);
-  }, [initialIndex]);
-
-  const handleScroll = () => {
-    const container = scrollRef.current;
-    if (!container || !container.clientWidth) return;
-    const index = Math.round(container.scrollLeft / container.clientWidth);
-    setActiveIndex(index);
-  };
-
-  return (
-    <div
-      className="fixed inset-0 z-[100] bg-black/95 flex flex-col"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Service image gallery"
-    >
-      <div className="flex items-center justify-between px-4 py-4 shrink-0">
-        <span className="text-white/80 text-sm">
-          {activeIndex + 1} / {images.length}
-        </span>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close gallery"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
-        >
-          <FaTimes className="text-xl" />
-        </button>
-      </div>
-
-      <div className="relative flex-1 min-h-0">
-        {activeIndex > 0 && (
-          <button
-            type="button"
-            onClick={goPrev}
-            aria-label="Previous image"
-            className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 md:h-12 md:w-12 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/25 transition-colors"
-          >
-            <FaChevronLeft className="text-lg md:text-xl" />
-          </button>
-        )}
-
-        {activeIndex < images.length - 1 && (
-          <button
-            type="button"
-            onClick={goNext}
-            aria-label="Next image"
-            className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 md:h-12 md:w-12 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/25 transition-colors"
-          >
-            <FaChevronRight className="text-lg md:text-xl" />
-          </button>
-        )}
-
-        <div
-          ref={scrollRef}
-          onScroll={handleScroll}
-          className="h-full flex overflow-x-auto snap-x snap-mandatory scroll-smooth touch-pan-x"
-        >
-          {images.map((image, i) => (
-            <div
-              key={image.url + i}
-              className="min-w-full h-full flex items-center justify-center snap-center px-4 pb-8"
-            >
-              <img
-                src={image.url}
-                alt={image.alt}
-                className="max-h-[calc(100vh-6rem)] max-w-full object-contain select-none"
-                draggable={false}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <p className="text-center text-white/50 text-xs pb-4 shrink-0">
-        Use arrows, swipe, or scroll to view all images
-      </p>
+const LoadingState = () => (
+  <div className="container-x py-10">
+    <div className="h-4 w-48 animate-pulse rounded bg-slate-100" />
+    <div className="mt-4 h-10 w-2/3 animate-pulse rounded bg-slate-200" />
+    <div className="mt-8 grid gap-8 lg:grid-cols-3">
+      <div className="aspect-[16/10] animate-pulse rounded-xl bg-surface lg:col-span-2" />
+      <div className="h-80 animate-pulse rounded-xl bg-surface" />
     </div>
-  );
-};
+    <p className="sr-only">Loading service details...</p>
+  </div>
+);
 
 const ServiceDetails = () => {
   const { serviceSlug } = useParams(); // 👈 from URL
@@ -531,25 +115,18 @@ const ServiceDetails = () => {
   }, [serviceSlug, API_BASE]);
 
   if (loading || !seoLoaded) {
-    return (
-      <div className="max-w-7xl mx-auto p-10 text-center font-marcellus text-primary">
-        Loading service details...
-      </div>
-    );
+    return <LoadingState />;
   }
 
   if (notFound || !service) {
     return (
-      <div className="max-w-7xl mx-auto p-10 text-center font-marcellus">
-        <h1 className="text-2xl text-primary mb-3">Service not found</h1>
-        <p className="text-gray-600 mb-6">
+      <div className="container-x flex min-h-[50vh] flex-col items-center justify-center py-20 text-center">
+        <p className="text-sm font-semibold text-secondary">404</p>
+        <h1 className="mt-2 text-3xl font-bold">Service not found</h1>
+        <p className="mb-8 mt-3 text-slate-600">
           This service may have moved or no longer exists.
         </p>
-        <button
-          type="button"
-          onClick={() => navigate("/service")}
-          className="bg-primary text-white px-6 py-2 rounded-md"
-        >
+        <button type="button" onClick={() => navigate("/service")} className="btn-navy">
           View all services
         </button>
       </div>
@@ -558,20 +135,24 @@ const ServiceDetails = () => {
 
   const images = resolvedImages;
   const mainImage = images[0];
-  const sideImages = images.slice(1, 3);
+  const thumbs = images.slice(1, 5);
   const openLightbox = (index) => setLightboxIndex(index);
   const closeLightbox = () => setLightboxIndex(null);
   const whatsappProps = whatsappLinkProps(CTA_LOCATIONS.SERVICE_DETAIL, {
     serviceName: service.name,
     message: `Hi, I'd like to book the "${service.name}" service.`,
   });
+  const goToBooking = () =>
+    navigate(`/bookings/${service._id}`, {
+      state: { service: service.name },
+    });
 
   // Service description may be plain text/markdown today or rich HTML later.
   const description = service.description || "";
   const descriptionIsHtml = /<\/?[a-z][\s\S]*>/i.test(description);
 
   return (
-    <div className="font-marcellus max-w-7xl mx-auto px-4 md:px-6 py-6 bg-surface min-h-screen">
+    <div className="w-full bg-white">
       {/* ✅ SEO META (managed from admin dashboard) */}
       <SeoHead
         url={seoUrl}
@@ -586,174 +167,155 @@ const ServiceDetails = () => {
 
       {/* Fullscreen image gallery */}
       {lightboxIndex !== null && images.length > 0 && (
-        <ImageLightbox
-          images={images}
-          initialIndex={lightboxIndex}
-          onClose={closeLightbox}
-        />
+        <ImageLightbox images={images} initialIndex={lightboxIndex} onClose={closeLightbox} />
       )}
 
+      <div className="container-x pb-16 pt-6 md:pb-24 md:pt-8">
+        {/* Breadcrumb */}
+        <nav className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500" aria-label="Breadcrumb">
+          <Link to="/" className="hover:text-primary">
+            Home
+          </Link>
+          <FiChevronRight className="text-slate-400" />
+          <Link to="/service" className="hover:text-primary">
+            Services
+          </Link>
+          <FiChevronRight className="text-slate-400" />
+          <span className="text-ink">{service.name}</span>
+        </nav>
 
-      {/* Breadcrumb */}
-      <nav className="text-xs md:text-sm text-gray-500 mb-4" aria-label="Breadcrumb">
-        <Link to="/" className="hover:text-primary">
-          Home
-        </Link>
-        <span className="mx-2">/</span>
-        <Link to="/service" className="hover:text-primary">
-          Services
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-primary">{service.name}</span>
-      </nav>
+        <div className="mt-8 grid gap-10 lg:grid-cols-3 lg:gap-12">
+          {/* Main column */}
+          <div className="min-w-0 lg:col-span-2">
+            <h1 className="text-[30px] font-bold leading-[1.15] md:text-[40px]">
+              {seo?.h1 || service.name}
+            </h1>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
+              <span>
+                <span className="font-semibold text-ink">AED {service.price}</span>
+              </span>
+              {service.duration ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <FiClock /> {service.duration}
+                </span>
+              ) : null}
+              <span className="inline-flex items-center gap-1.5">
+                <FiCheck className="text-green-600" /> Eco-friendly products
+              </span>
+            </div>
 
-      {/* Heading */}
-      <p className="text-xs md:text-sm uppercase tracking-wider text-secondary font-semibold mb-1">
-        Book Service
-      </p>
-      <h1 className="text-2xl md:text-4xl font-semibold text-primary leading-tight">
-        {seo?.h1 || service.name}
-      </h1>
-
-      {/* Gallery + booking card */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
-        <div className="lg:col-span-2">
-          {images.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <SmartImage
-                src={mainImage?.url}
-                alt={mainImage?.alt || service.name}
-                onClick={() => openLightbox(0)}
-                className={`w-full h-64 md:h-[420px] object-cover rounded-2xl ${
-                  sideImages.length ? "sm:col-span-2" : "sm:col-span-3"
-                }`}
-              />
-              {sideImages.length > 0 && (
-                <div className="flex sm:flex-col gap-3">
-                  {sideImages.map((img, i) => (
+            {/* Gallery */}
+            <div className="mt-7">
+              <div className="group relative overflow-hidden rounded-xl">
+                <SmartImage
+                  src={mainImage?.url}
+                  alt={mainImage?.alt || service.name}
+                  eager
+                  onClick={images.length ? () => openLightbox(0) : undefined}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+                {images.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => openLightbox(0)}
+                    className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm font-medium text-ink shadow-card hover:bg-surface"
+                  >
+                    <FiMaximize2 /> {images.length > 1 ? `View all ${images.length} photos` : "View photo"}
+                  </button>
+                )}
+              </div>
+              {thumbs.length > 0 && (
+                <div className="mt-3 grid grid-cols-4 gap-3">
+                  {thumbs.map((img, i) => (
                     <SmartImage
                       key={img.url + i}
                       src={img.url}
                       alt={img.alt}
                       onClick={() => openLightbox(i + 1)}
-                      className="w-full h-32 md:h-[204px] flex-1 object-cover rounded-2xl"
+                      className="aspect-[4/3] w-full rounded-lg object-cover transition-opacity hover:opacity-85"
                     />
                   ))}
                 </div>
               )}
             </div>
-          ) : (
-            <SmartImage
-              src=""
-              alt={service.name}
-              className="w-full h-64 md:h-[420px] object-cover rounded-2xl"
-            />
-          )}
-        </div>
 
-        {/* Booking card */}
-        <aside className="lg:col-span-1">
-          <div className="bg-white border border-gray-100 rounded-2xl shadow-lg p-6 lg:sticky lg:top-6">
-            <h2 className="text-xl md:text-2xl font-semibold text-primary mb-4">
-              {service.name}
-            </h2>
-
-            <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                <span className="flex items-center gap-2 text-gray-600">
-                  <FaTag className="text-secondary" /> Price
-                </span>
-                <span className="text-lg font-semibold text-primary">
-                  AED {service.price}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 text-gray-600">
-                  <FaRegClock className="text-secondary" /> Duration
-                </span>
-                <span className="text-lg font-semibold text-primary">
-                  {service.duration}
-                </span>
-              </div>
-            </div>
-
-            <button
-              onClick={() =>
-                navigate(`/bookings/${service._id}`, {
-                  state: { service: service.name },
-                })
-              }
-              className="mt-6 w-full py-3 px-4 bg-primary text-white rounded-xl shadow-md hover:bg-primary/90 transition-colors font-medium"
-            >
-              Book Now
-            </button>
-            <a
-              {...whatsappProps}
-              className="whatsapp-cta mt-3 w-full py-3 px-4 border border-primary text-primary rounded-xl flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-colors font-medium"
-            >
-              <FaWhatsapp className="text-lg" /> Enquire on WhatsApp
-            </a>
-
-            <ul className="mt-6 space-y-2 text-sm text-gray-600">
-              <li className="flex items-center gap-2">
-                <FaCheckCircle className="text-secondary" /> Trained &amp; vetted
-                professionals
-              </li>
-              <li className="flex items-center gap-2">
-                <FaLeaf className="text-secondary" /> Eco-friendly products
-              </li>
-              <li className="flex items-center gap-2">
-                <FaShieldAlt className="text-secondary" /> Same-day availability
-              </li>
-            </ul>
+            {/* Description / SEO content */}
+            <section className="mt-12 border-t border-line pt-10">
+              <h2 className="mb-6 text-2xl font-bold">About this service</h2>
+              <SeoBody
+                url={seoUrl}
+                fallbackBody={
+                  descriptionIsHtml ? (
+                    <div
+                      className="seo-content"
+                      dangerouslySetInnerHTML={{ __html: description }}
+                    />
+                  ) : (
+                    <article className="seo-content">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{description}</ReactMarkdown>
+                    </article>
+                  )
+                }
+              />
+            </section>
           </div>
-        </aside>
+
+          {/* Booking card */}
+          <aside className="lg:col-span-1">
+            <div className="rounded-xl border border-line bg-white p-6 shadow-raised lg:sticky lg:top-24">
+              <h2 className="text-lg font-semibold leading-snug">{service.name}</h2>
+
+              <dl className="mt-5 divide-y divide-line border-y border-line text-sm">
+                <div className="flex items-center justify-between py-3">
+                  <dt className="text-slate-500">Price</dt>
+                  <dd className="text-xl font-bold text-ink">AED {service.price}</dd>
+                </div>
+                <div className="flex items-center justify-between py-3">
+                  <dt className="text-slate-500">Duration</dt>
+                  <dd className="font-semibold text-ink">{service.duration}</dd>
+                </div>
+              </dl>
+
+              <button onClick={goToBooking} className="btn-primary mt-5 w-full">
+                Book Now
+              </button>
+              <a
+                {...whatsappProps}
+                className="whatsapp-cta btn-outline mt-3 w-full"
+              >
+                <FaWhatsapp className="text-lg text-[#25D366]" /> Enquire on WhatsApp
+              </a>
+
+              <ul className="mt-6 space-y-2.5 text-sm text-slate-600">
+                {perks.map((label) => (
+                  <li key={label} className="flex items-start gap-2.5">
+                    <FiCheck className="mt-0.5 shrink-0 text-green-600" />
+                    {label}
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-6 border-t border-line pt-5 text-sm text-slate-500">
+                Questions?{" "}
+                <a
+                  {...phoneLinkProps(CTA_LOCATIONS.SERVICE_DETAIL)}
+                  className="phone-cta inline-flex items-center gap-1 font-semibold text-primary hover:text-secondary"
+                >
+                  <FiPhoneCall /> +971 549 936911
+                </a>
+              </p>
+            </div>
+          </aside>
+        </div>
       </div>
 
-      {/* Description / SEO content */}
-      <section className="mt-12">
-        <div className="flex items-center gap-3 mb-5">
-          <span className="h-7 w-1.5 rounded-full bg-secondary" />
-          <h2 className="text-2xl md:text-3xl font-semibold text-primary">
-            About this service
-          </h2>
+      {/* Sticky mobile booking bar */}
+      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-line bg-white px-5 py-3 lg:hidden">
+        <div>
+          <p className="text-xs text-slate-500">{service.duration}</p>
+          <p className="text-lg font-bold text-ink">AED {service.price}</p>
         </div>
-
-        <div className="bg-white border border-gray-100 rounded-2xl shadow-sm p-6 md:p-10">
-          <SeoBody
-            url={seoUrl}
-            contentClassName="mx-auto max-w-3xl"
-            fallbackBody={
-              descriptionIsHtml ? (
-                <div
-                  className="seo-content mx-auto max-w-3xl"
-                  dangerouslySetInnerHTML={{ __html: description }}
-                />
-              ) : (
-                <article className="seo-content mx-auto max-w-3xl">
-                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                    {description}
-                  </ReactMarkdown>
-                </article>
-              )
-            }
-          />
-        </div>
-      </section>
-
-      {/* Bottom CTA */}
-      <div className="mt-10 bg-primary rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <h2 className="text-white text-lg md:text-2xl font-medium text-center md:text-left">
-          Ready to book <span className="text-secondary">{service.name}</span>?
-        </h2>
-        <button
-          onClick={() =>
-            navigate(`/bookings/${service._id}`, {
-              state: { service: service.name },
-            })
-          }
-          className="py-3 px-6 bg-secondary text-black rounded-full font-medium hover:bg-white transition-colors whitespace-nowrap"
-        >
+        <button onClick={goToBooking} className="btn-primary mr-16 px-6">
           Book Now
         </button>
       </div>

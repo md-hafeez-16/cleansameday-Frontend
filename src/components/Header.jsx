@@ -1,4 +1,5 @@
 import { FaInstagram } from "react-icons/fa";
+import { FiPhoneCall, FiMail, FiClock } from "react-icons/fi";
 import { CTA_LOCATIONS, phoneLinkProps } from "../utils/tracking";
 import { RiTwitterXFill } from "react-icons/ri";
 import { IoLogoTiktok } from "react-icons/io5";
@@ -28,24 +29,30 @@ const socialLinks = [
 ];
 
 const Header = () => (
-  <div className="bg-primary font-marcellus max-w-7xl mx-auto">
-    <div className="max-w-screen-xl mx-auto flex flex-col md:flex-row md:justify-between md:items-center gap-2 text-white py-3 md:py-3.5 text-xs md:text-sm px-4 md:px-6">
-      <div className="text-center md:text-left">
-        Call us:{" "}
-        <a {...phoneLinkProps(CTA_LOCATIONS.HEADER)} className="phone-cta hover:text-secondary transition-colors">
+  <div className="bg-primary text-white/85">
+    <div className="container-x flex items-center justify-between py-2 text-[13px]">
+      <div className="flex items-center gap-6">
+        <a
+          {...phoneLinkProps(CTA_LOCATIONS.HEADER)}
+          className="phone-cta inline-flex items-center gap-2 hover:text-white"
+        >
+          <FiPhoneCall className="text-secondary" />
           +971 549 936911
         </a>
-        <span className="hidden sm:inline"> | </span>
         <a
           href="mailto:info@cleansameday.com"
-          className="block sm:inline hover:text-secondary transition-colors"
+          className="hidden items-center gap-2 hover:text-white sm:inline-flex"
         >
+          <FiMail className="text-secondary" />
           info@cleansameday.com
         </a>
+        <span className="hidden items-center gap-2 lg:inline-flex">
+          <FiClock className="text-secondary" />
+          Open 7 days a week across Dubai
+        </span>
       </div>
 
-      <p className="flex items-center justify-center md:justify-end gap-2">
-        <span className="text-white/80">Follow us:</span>
+      <div className="flex items-center gap-3.5">
         {socialLinks.map(({ href, label, icon: Icon }) => (
           <a
             key={href}
@@ -53,12 +60,12 @@ const Header = () => (
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className="text-secondary hover:text-white transition-colors"
+            className="text-white/70 transition-colors hover:text-white"
           >
-            <Icon className="w-4 h-4 md:w-[18px] md:h-[18px]" />
+            <Icon className="h-3.5 w-3.5" />
           </a>
         ))}
-      </p>
+      </div>
     </div>
   </div>
 );

@@ -1,13 +1,19 @@
+import { useEffect } from "react";
 import { CTA_LOCATIONS, phoneLinkProps } from "../../../utils/tracking";
+import PageHero from "../../../components/layout/PageHero";
+import PageShell from "../../../components/layout/PageShell";
+import Reveal from "../../../components/motion/Reveal";
 
 const HelpCenter = () => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
   return (
-    <div className="min-h-screen max-w-7xl mx-auto bg-surface font-marcellus font-medium">
-      <div className="container mx-auto section-padding">
-        <div className="content-card seo-content">
-          <h1 className="text-2xl md:text-3xl text-primary font-semibold mb-6">
-            Help Center
-          </h1>
+    <PageShell>
+      <PageHero title="Help Center" breadcrumb={{ label: "Help Center" }} subtitle="Answers about bookings, payments and our service guarantee." />
+      <section className="section-padding !max-w-4xl">
+        <Reveal className="content-card seo-content md:!p-14">
 
           <h2>1. General Inquiries</h2>
           <p>
@@ -60,9 +66,9 @@ const HelpCenter = () => {
             <br />
             Phone: <a {...phoneLinkProps(CTA_LOCATIONS.HELP_CENTER)} className="phone-cta">+971 549 936911</a>
           </p>
-        </div>
-      </div>
-    </div>
+        </Reveal>
+      </section>
+    </PageShell>
   );
 };
 

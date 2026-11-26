@@ -16,25 +16,15 @@ import {
 } from "../../utils/blog";
 
 const BlogNotFound = () => (
-  <div className="font-marcellus bg-[#F0F2F4] max-w-7xl mx-auto min-h-[50vh] flex items-center justify-center px-4 py-16">
-    <div className="text-center bg-white rounded-2xl shadow-lg px-8 py-12 max-w-md w-full">
-      <p className="text-6xl text-secondary/30 font-bold mb-4">404</p>
-      <h1 className="text-2xl md:text-3xl text-primary mb-3 font-semibold">
-        Post not found
-      </h1>
-      <p className="text-gray-600 mb-8 text-sm">
-        This blog post may have been removed or is not published yet.
-      </p>
-      <Link
-        to="/blog"
-        className="relative inline-flex items-center justify-center gap-2 py-3 px-6 bg-primary text-white rounded-lg overflow-hidden group"
-      >
-        <span className="relative z-10 flex items-center gap-2 transition-colors duration-300 group-hover:text-black">
-          Back to Blog <FaArrowRightLong />
-        </span>
-        <div className="absolute inset-0 bg-secondary -translate-x-full transition-transform duration-300 ease-out group-hover:translate-x-0" />
-      </Link>
-    </div>
+  <div className="container-x flex min-h-[50vh] flex-col items-center justify-center py-20 text-center">
+    <p className="text-sm font-semibold text-secondary">404</p>
+    <h1 className="mt-2 text-3xl font-bold">Post not found</h1>
+    <p className="mb-8 mt-3 text-slate-600">
+      This blog post may have been removed or is not published yet.
+    </p>
+    <Link to="/blog" className="btn-navy">
+      Back to Blog <FaArrowRightLong />
+    </Link>
   </div>
 );
 
@@ -83,10 +73,10 @@ const BlogPost = () => {
 
   if (loading) {
     return (
-      <div className="font-marcellus bg-[#F0F2F4] max-w-7xl mx-auto min-h-[50vh] flex items-center justify-center">
+      <div className="flex min-h-[50vh] w-full items-center justify-center">
         <div className="text-center">
-          <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-primary">Loading blog post...</p>
+          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-line border-t-primary" />
+          <p className="text-slate-500">Loading blog post...</p>
         </div>
       </div>
     );
@@ -105,94 +95,74 @@ const BlogPost = () => {
       <BlogSeoHead post={post} />
 
       <PageShell>
-        <div className="px-4 md:px-6 pt-6 md:pt-8">
-          <div className="max-w-6xl mx-auto">
-            <div className="bg-gradient-to-br from-primary via-[#4f4c9a] to-secondary rounded-2xl px-6 md:px-10 py-6 md:py-8 mb-6 shadow-lg">
-              <nav
-                className="text-xs md:text-sm mb-3 text-white/75"
-                aria-label="Breadcrumb"
-              >
-                <Link to="/" className="hover:text-white hover:underline">
-                  Home
-                </Link>
-                <span className="mx-2">/</span>
-                <Link to="/blog" className="hover:text-white hover:underline">
-                  Blog
-                </Link>
-              </nav>
+        <article className="container-x max-w-3xl pb-16 pt-8 md:pb-24 md:pt-12">
+          <nav className="flex items-center gap-1.5 text-sm text-slate-500" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-primary">
+              Home
+            </Link>
+            <span>/</span>
+            <Link to="/blog" className="hover:text-primary">
+              Blog
+            </Link>
+          </nav>
 
-              {post.tags?.length > 0 && (
-                <div className="flex flex-wrap gap-2 mb-3">
-                  {post.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs px-3 py-1 rounded-full font-medium bg-white/15 text-white border border-white/25"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              <h1 className="text-2xl md:text-4xl lg:text-[2.75rem] font-bold leading-tight text-white">
-                {post.title}
-              </h1>
+          {post.tags?.length > 0 && (
+            <div className="mt-6 flex flex-wrap gap-3 text-sm font-medium text-primary">
+              {post.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
             </div>
+          )}
 
-            <div className="rounded-2xl overflow-hidden shadow-lg border border-gray-300">
-              <img
-                src={heroImage}
-                alt={imageAlt}
-                className="w-full h-auto block"
-              />
+          <h1 className="mt-3 text-[30px] font-bold leading-[1.2] md:text-[42px]">{post.title}</h1>
+
+          <div className="mt-5 flex flex-wrap items-center gap-5 border-b border-line pb-6 text-sm text-slate-500">
+            {post.author ? (
+              <span className="inline-flex items-center gap-2">
+                <FaRegUser />
+                {post.author}
+              </span>
+            ) : null}
+            <span className="inline-flex items-center gap-2">
+              <FaRegCalendarAlt />
+              {formatBlogDate(post.publishedAt)}
+            </span>
+          </div>
+
+          <img
+            src={heroImage}
+            alt={imageAlt}
+            {...{ fetchpriority: "high" }}
+            decoding="async"
+            className="mt-8 block h-auto w-full rounded-xl"
+          />
+
+          <div className="mt-10">
+            <BlogContent html={post.content} />
+          </div>
+
+          <div className="mt-14 rounded-xl bg-surface p-8">
+            <p className="text-xl font-bold text-ink">Need professional cleaning in Dubai?</p>
+            <p className="mb-6 mt-2 text-slate-600">
+              Our team is ready to help — same-day booking available.
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button to="/contact-us" variant="primary">
+                Contact Us
+              </Button>
+              <Button to="/service" variant="outline">
+                View Services
+              </Button>
             </div>
           </div>
-        </div>
 
-        <article className="px-4 md:px-6 pb-12 md:pb-16 pt-6 md:pt-8">
-          <div className="max-w-6xl mx-auto">
-            <div className="bg-white rounded-2xl shadow-lg p-6 md:p-10 lg:p-12">
-              <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600 pb-6 mb-6 border-b border-gray-100">
-                {post.author ? (
-                  <span className="inline-flex items-center gap-1.5">
-                    <FaRegUser className="text-secondary shrink-0" />
-                    {post.author}
-                  </span>
-                ) : null}
-                <span className="inline-flex items-center gap-1.5">
-                  <FaRegCalendarAlt className="text-secondary shrink-0" />
-                  {formatBlogDate(post.publishedAt)}
-                </span>
-              </div>
-
-              <BlogContent html={post.content} />
-
-              <div className="mt-10 pt-8 border-t border-gray-100 text-center">
-                <p className="text-lg text-primary font-semibold mb-2">
-                  Need professional cleaning in Dubai?
-                </p>
-                <p className="text-gray-600 text-sm mb-6">
-                  Our team is ready to help — same-day booking available.
-                </p>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                  <Button to="/contact-us" variant="primary">
-                    Contact Us <FaArrowRightLong />
-                  </Button>
-                  <Button to="/service" variant="outline">
-                    View Services
-                  </Button>
-                </div>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => navigate("/blog")}
-              className="mt-8 inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all text-sm"
-            >
-              ← Back to all articles
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => navigate("/blog")}
+            className="link-arrow mt-10 text-sm"
+          >
+            ← Back to all articles
+          </button>
         </article>
       </PageShell>
     </>

@@ -1,12 +1,12 @@
+/* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { FaArrowRightLong } from "react-icons/fa6";
-import { FaRegCalendarAlt, FaRegUser } from "react-icons/fa";
+import { FaRegUser } from "react-icons/fa";
 import SeoHead from "../../components/SeoHead";
 import PageHero from "../../components/layout/PageHero";
 import PageShell from "../../components/layout/PageShell";
-import SectionHeading from "../../components/layout/SectionHeading";
 import { BASE_URL } from "../../constants";
 import {
   formatBlogDate,
@@ -14,7 +14,7 @@ import {
   getFeaturedImageUrl,
   truncateText,
 } from "../../utils/blog";
-import backgroundImage from "../../assets_optimized/images/servicebg.webp";
+import Reveal from "../../components/motion/Reveal";
 
 const BlogCard = ({ post, featured = false }) => {
   const imageUrl = getFeaturedImageUrl(post.featuredImage);
@@ -22,91 +22,66 @@ const BlogCard = ({ post, featured = false }) => {
   const excerpt = truncateText(post.excerpt, featured ? 220 : 140);
 
   return (
-    <article
-      className={`group bg-white rounded-2xl shadow-md overflow-hidden transform transition-all duration-300 hover:shadow-xl relative ${
-        featured ? "md:flex md:min-h-[320px]" : "hover:scale-[1.02]"
-      }`}
-    >
+    <article className="group h-full">
       <Link
         to={`/blog/${post.slug}`}
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className={`block h-full ${featured ? "md:flex md:w-full" : ""}`}
+        onClick={() => window.scrollTo({ top: 0 })}
+        className={`flex h-full flex-col ${featured ? "gap-8 md:grid md:grid-cols-2 md:items-center" : ""}`}
       >
-        <div
-          className={`relative overflow-hidden ${
-            featured ? "md:w-1/2 h-64 md:h-auto" : "w-full h-56"
-          }`}
-        >
+        <div className="overflow-hidden rounded-2xl bg-surface">
           {imageUrl ? (
             <img
               src={imageUrl}
               alt={imageAlt}
-              loading="lazy"
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              loading={featured ? "eager" : "lazy"}
+              decoding="async"
+              className={`w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 ${
+                featured ? "aspect-[16/10]" : "aspect-[16/10]"
+              }`}
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center px-8">
-              <span className="text-white/90 text-center text-lg font-semibold">
-                {post.title}
-              </span>
+            <div className="flex aspect-[16/10] w-full items-center justify-center bg-[#ECECF6] px-8">
+              <span className="text-center font-semibold text-primary/70">{post.title}</span>
             </div>
-          )}
-          <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 group-hover:animate-tint-fill pointer-events-none" />
-          {featured && (
-            <span className="absolute top-4 left-4 bg-secondary text-white text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full">
-              Featured
-            </span>
           )}
         </div>
 
-        <div
-          className={`flex flex-col justify-center ${
-            featured ? "md:w-1/2 p-8 md:p-10" : "p-6"
-          }`}
-        >
-          {post.tags?.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-3">
-              {post.tags.slice(0, featured ? 4 : 2).map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs px-2.5 py-1 rounded-full border border-secondary/30 text-secondary bg-secondary/5"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
+        <div className={`flex flex-1 flex-col ${featured ? "" : "pt-5"}`}>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
+            {featured && <span className="font-semibold text-secondary">Latest article</span>}
+            {post.tags?.slice(0, 2).map((tag) => (
+              <span key={tag} className="font-medium text-primary">
+                {tag}
+              </span>
+            ))}
+            <span>{formatBlogDate(post.publishedAt)}</span>
+          </div>
 
           <h2
-            className={`font-semibold text-gray-900 mb-3 group-hover:text-primary transition-colors leading-snug ${
-              featured ? "text-2xl md:text-3xl" : "text-xl"
+            className={`mt-2 font-bold leading-snug text-ink group-hover:text-primary ${
+              featured ? "text-2xl md:text-[32px]" : "text-lg"
             }`}
           >
             {post.title}
           </h2>
 
           {excerpt ? (
-            <p className="text-gray-600 text-sm md:text-base line-clamp-3 mb-5">
-              {excerpt}
-            </p>
+            <p className={`mt-3 text-slate-600 ${featured ? "" : "line-clamp-3 text-sm"}`}>{excerpt}</p>
           ) : null}
 
-          <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500 mt-auto">
+          <div className="mt-auto flex items-center justify-between pt-5 text-sm">
             {post.author ? (
-              <span className="inline-flex items-center gap-1.5">
-                <FaRegUser className="text-secondary shrink-0" />
+              <span className="inline-flex items-center gap-1.5 text-slate-500">
+                <FaRegUser className="shrink-0" />
                 {post.author}
               </span>
-            ) : null}
-            <span className="inline-flex items-center gap-1.5">
-              <FaRegCalendarAlt className="text-secondary shrink-0" />
-              {formatBlogDate(post.publishedAt)}
+            ) : (
+              <span />
+            )}
+            <span className="inline-flex items-center gap-1.5 font-semibold text-primary">
+              Read article <FaArrowRightLong className="transition-transform group-hover:translate-x-0.5" />
             </span>
           </div>
-
-          <span className="inline-flex items-center gap-2 mt-5 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
-            Read article <FaArrowRightLong />
-          </span>
         </div>
       </Link>
     </article>
@@ -156,28 +131,20 @@ const Blog = () => {
         <PageHero
           title="Blog"
           breadcrumb={{ label: "Blog" }}
-          image={backgroundImage}
+          subtitle="Practical advice from our Dubai cleaning professionals — for homes, offices, and everything in between."
         />
 
         <section className="section-padding">
-          <SectionHeading
-            eyebrow="Insights & Tips"
-            title="Cleaning Tips & Expert Guides"
-            subtitle="Practical advice from our Dubai cleaning professionals — for homes, offices, and everything in between."
-          />
 
           {loading && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {[1, 2, 3].map((n) => (
-                <div
-                  key={n}
-                  className="bg-white rounded-2xl shadow-md overflow-hidden animate-pulse"
-                >
-                  <div className="h-56 bg-gray-200" />
-                  <div className="p-6 space-y-3">
-                    <div className="h-4 bg-gray-200 rounded w-3/4" />
-                    <div className="h-3 bg-gray-100 rounded w-full" />
-                    <div className="h-3 bg-gray-100 rounded w-5/6" />
+                <div key={n}>
+                  <div className="aspect-[16/10] animate-pulse rounded-xl bg-surface" />
+                  <div className="space-y-3 pt-5">
+                    <div className="h-4 w-3/4 animate-pulse rounded-full bg-slate-200" />
+                    <div className="h-3 w-full animate-pulse rounded-full bg-slate-100" />
+                    <div className="h-3 w-5/6 animate-pulse rounded-full bg-slate-100" />
                   </div>
                 </div>
               ))}
@@ -185,12 +152,12 @@ const Blog = () => {
           )}
 
           {error && (
-            <div className="text-center py-12 px-6 bg-white rounded-2xl shadow-md max-w-lg mx-auto">
+            <div className="mx-auto max-w-lg card px-6 py-12 text-center">
               <p className="text-red-600 mb-4">{error}</p>
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="text-primary font-semibold hover:underline"
+                className="btn-outline"
               >
                 Try again
               </button>
@@ -198,8 +165,8 @@ const Blog = () => {
           )}
 
           {!loading && !error && posts.length === 0 && (
-            <div className="text-center py-16 px-6 bg-white rounded-2xl shadow-md max-w-lg mx-auto">
-              <p className="text-2xl text-primary font-semibold mb-2">
+            <div className="mx-auto max-w-lg card px-6 py-16 text-center">
+              <p className="mb-2 text-2xl font-bold text-ink">
                 No blog posts yet
               </p>
               <p className="text-gray-600 text-sm">
@@ -209,17 +176,19 @@ const Blog = () => {
           )}
 
           {!loading && !error && posts.length > 0 && (
-            <div className="space-y-10">
+            <div className="space-y-14">
               {featuredPost && (
-                <div>
+                <Reveal className="border-b border-line pb-14">
                   <BlogCard post={featuredPost} featured />
-                </div>
+                </Reveal>
               )}
 
               {otherPosts.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {otherPosts.map((post) => (
-                    <BlogCard key={post._id} post={post} />
+                <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                  {otherPosts.map((post, i) => (
+                    <Reveal key={post._id} delay={(i % 3) * 120}>
+                      <BlogCard post={post} />
+                    </Reveal>
                   ))}
                 </div>
               )}

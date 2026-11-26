@@ -3,9 +3,10 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import { useLocation, useParams } from "react-router-dom";
 import { FaArrowRightLong } from "react-icons/fa6";
+import { FaCalendarCheck, FaPhoneAlt, FaBroom } from "react-icons/fa";
 import PageHero from "../../components/layout/PageHero";
 import PageShell from "../../components/layout/PageShell";
-import SectionHeading from "../../components/layout/SectionHeading";
+import Reveal from "../../components/motion/Reveal";
 import { BASE_URL } from "../../constants";
 import heroImage from "../../assets_optimized/images/servicebg.webp";
 import ThankYouModal from "../../components/ThankYouModal";
@@ -87,196 +88,261 @@ const Booking = () => {
         title="Book Your Service"
         breadcrumb={{ label: "Booking" }}
         image={heroImage}
+        subtitle="Just a few details and your clean is on the calendar."
       />
 
-      <section className="section-padding pt-8 md:pt-10">
-        <SectionHeading
-          eyebrow="Quick Booking"
-          title={serviceName}
-          subtitle="Complete the form below to schedule your cleaning appointment."
-        />
-
-        <div className="max-w-3xl mx-auto content-card">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <label htmlFor="service" className="form-label">
-                Service
-              </label>
-              <input
-                type="text"
-                id="service"
-                value={serviceName}
-                readOnly
-                className="form-input bg-surface text-primary font-medium cursor-not-allowed"
-              />
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-4">
-              <div>
-                <label htmlFor="firstName" className="form-label">
-                  First Name
-                </label>
-                <input
-                  type="text"
-                  name="firstName"
-                  id="firstName"
-                  onChange={handleFormChange}
-                  required
-                  placeholder="First name"
-                  className="form-input"
-                />
-              </div>
-              <div>
-                <label htmlFor="lastName" className="form-label">
-                  Last Name
-                </label>
-                <input
-                  type="text"
-                  name="lastName"
-                  id="lastName"
-                  onChange={handleFormChange}
-                  required
-                  placeholder="Last name"
-                  className="form-input"
-                />
-              </div>
-              <div>
-                <label htmlFor="phone" className="form-label">
-                  Phone Number
-                </label>
-                <input
-                  type="tel"
-                  name="phone"
-                  id="phone"
-                  onChange={handleFormChange}
-                  required
-                  placeholder="+971 5X XXX XXXX"
-                  className="form-input"
-                />
-              </div>
-              <div>
-                <label htmlFor="email" className="form-label">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  id="email"
-                  onChange={handleFormChange}
-                  required
-                  placeholder="you@email.com"
-                  className="form-input"
-                />
-              </div>
-              <div>
-                <label htmlFor="bookingDate" className="form-label">
-                  Preferred Date
-                </label>
-                <input
-                  type="date"
-                  name="bookingDate"
-                  id="bookingDate"
-                  onChange={handleFormChange}
-                  required
-                  className="form-input"
-                />
-              </div>
-              <div>
-                <label htmlFor="time" className="form-label">
-                  Preferred Time
-                </label>
-                <input
-                  type="time"
-                  name="time"
-                  id="time"
-                  onChange={handleFormChange}
-                  required
-                  className="form-input"
-                />
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold text-primary mb-4 pb-2 border-b border-gray-100">
-                Service address
-              </h3>
-              <div className="grid md:grid-cols-2 gap-4">
-                <div className="md:col-span-2">
-                  <input
-                    type="text"
-                    name="address.addressLine1"
-                    id="addressLine1"
-                    onChange={handleFormChange}
-                    required
-                    placeholder="Address Line 1"
-                    className="form-input"
-                  />
-                </div>
-                <div className="md:col-span-2">
-                  <input
-                    type="text"
-                    name="address.addressLine2"
-                    id="addressLine2"
-                    onChange={handleFormChange}
-                    placeholder="Address Line 2 (optional)"
-                    className="form-input"
-                  />
-                </div>
-                <input
-                  type="text"
-                  name="address.buildingNumber"
-                  onChange={handleFormChange}
-                  required
-                  placeholder="Building / Villa No."
-                  className="form-input"
-                />
-                <input
-                  type="text"
-                  name="address.city"
-                  onChange={handleFormChange}
-                  required
-                  placeholder="City / Area"
-                  className="form-input"
-                />
-                <input
-                  type="text"
-                  name="address.state"
-                  onChange={handleFormChange}
-                  required
-                  placeholder="Emirate"
-                  className="form-input"
-                />
-                <input
-                  type="text"
-                  name="address.landmark"
-                  onChange={handleFormChange}
-                  required
-                  placeholder="Landmark"
-                  className="form-input"
-                />
-                <input
-                  type="text"
-                  name="address.pinCode"
-                  onChange={handleFormChange}
-                  required
-                  placeholder="PIN / Postal Code"
-                  className="form-input"
-                />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={submitting}
-              className="relative w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-primary text-white rounded-xl overflow-hidden group font-semibold disabled:opacity-60"
+      <section className="section-padding pt-10 md:pt-14">
+        <div className="mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-5">
+          {/* Summary */}
+          <aside className="lg:sticky lg:top-24 order-2 lg:col-span-2">
+            <Reveal
+              variant="right"
+              className="rounded-xl bg-primary p-6 text-white md:p-7"
             >
-              <span className="relative z-10 flex items-center gap-2 transition-colors duration-300 group-hover:text-black">
+              <p className="text-sm font-semibold text-secondary">Your booking</p>
+              <h2 className="mt-2 text-2xl font-bold leading-tight !text-white">
+                {serviceName}
+              </h2>
+              <p className="mt-3 text-sm text-white/75">
+                Complete the form to schedule your cleaning appointment.
+              </p>
+
+              <ol className="mt-7 space-y-4 text-sm">
+                {[
+                  { icon: FaCalendarCheck, text: "Choose your preferred date & time" },
+                  { icon: FaPhoneAlt, text: "Our team calls you to confirm" },
+                  { icon: FaBroom, text: "Your professional cleaner arrives" },
+                ].map(({ icon: Icon, text }, i) => (
+                  <Reveal as="li" key={text} variant="right" delay={150 + i * 100} className="flex items-center gap-3">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-white/10 text-secondary">
+                      <Icon />
+                    </span>
+                    <span className="text-white/90">{text}</span>
+                  </Reveal>
+                ))}
+              </ol>
+            </Reveal>
+          </aside>
+
+          <Reveal className="content-card order-1 lg:col-span-3">
+            <form onSubmit={handleSubmit} className="space-y-8">
+              <div>
+                <label htmlFor="service" className="form-label">
+                  Service
+                </label>
+                <input
+                  type="text"
+                  id="service"
+                  value={serviceName}
+                  readOnly
+                  className="form-input cursor-not-allowed !bg-surface font-semibold"
+                />
+              </div>
+
+              <div>
+                <h3 className="form-section-title">Your details & schedule</h3>
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div>
+                    <label htmlFor="firstName" className="form-label">
+                      First Name
+                    </label>
+                    <input
+                      type="text"
+                      name="firstName"
+                      id="firstName"
+                      onChange={handleFormChange}
+                      required
+                      placeholder="First name"
+                      className="form-input"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="lastName" className="form-label">
+                      Last Name
+                    </label>
+                    <input
+                      type="text"
+                      name="lastName"
+                      id="lastName"
+                      onChange={handleFormChange}
+                      required
+                      placeholder="Last name"
+                      className="form-input"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="phone" className="form-label">
+                      Phone Number
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      id="phone"
+                      onChange={handleFormChange}
+                      required
+                      placeholder="+971 5X XXX XXXX"
+                      className="form-input"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className="form-label">
+                      Email Address
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      id="email"
+                      onChange={handleFormChange}
+                      required
+                      placeholder="you@email.com"
+                      className="form-input"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="bookingDate" className="form-label">
+                      Preferred Date
+                    </label>
+                    <input
+                      type="date"
+                      name="bookingDate"
+                      id="bookingDate"
+                      onChange={handleFormChange}
+                      required
+                      className="form-input"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="time" className="form-label">
+                      Preferred Time
+                    </label>
+                    <input
+                      type="time"
+                      name="time"
+                      id="time"
+                      onChange={handleFormChange}
+                      required
+                      className="form-input"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="form-section-title">Service address</h3>
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="md:col-span-2">
+                    <label htmlFor="addressLine1" className="form-label">
+                      Address Line 1
+                    </label>
+                    <input
+                      type="text"
+                      name="address.addressLine1"
+                      id="addressLine1"
+                      onChange={handleFormChange}
+                      required
+                      placeholder="Street address"
+                      className="form-input"
+                    />
+                  </div>
+                  <div className="md:col-span-2">
+                    <label htmlFor="addressLine2" className="form-label">
+                      Address Line 2 (optional)
+                    </label>
+                    <input
+                      type="text"
+                      name="address.addressLine2"
+                      id="addressLine2"
+                      onChange={handleFormChange}
+                      placeholder="Apartment, suite, etc."
+                      className="form-input"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="buildingNumber" className="form-label">
+                      Building / Villa No.
+                    </label>
+                    <input
+                      type="text"
+                      name="address.buildingNumber"
+                      id="buildingNumber"
+                      onChange={handleFormChange}
+                      required
+                      placeholder="Building number"
+                      className="form-input"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="city" className="form-label">
+                      City / Area
+                    </label>
+                    <input
+                      type="text"
+                      name="address.city"
+                      id="city"
+                      onChange={handleFormChange}
+                      required
+                      placeholder="e.g. Dubai Marina"
+                      className="form-input"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="state" className="form-label">
+                      Emirate
+                    </label>
+                    <input
+                      type="text"
+                      name="address.state"
+                      id="state"
+                      onChange={handleFormChange}
+                      required
+                      placeholder="Dubai"
+                      className="form-input"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="landmark" className="form-label">
+                      Landmark
+                    </label>
+                    <input
+                      type="text"
+                      name="address.landmark"
+                      id="landmark"
+                      onChange={handleFormChange}
+                      required
+                      placeholder="Nearby landmark"
+                      className="form-input"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="pinCode" className="form-label">
+                      PIN / Postal Code
+                    </label>
+                    <input
+                      type="text"
+                      name="address.pinCode"
+                      id="pinCode"
+                      onChange={handleFormChange}
+                      required
+                      placeholder="Postal code"
+                      className="form-input"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="btn-primary w-full !py-3.5"
+              >
+                {submitting && (
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink/20 border-t-ink" />
+                )}
                 {submitting ? "Submitting..." : "Confirm Booking"}
                 {!submitting && <FaArrowRightLong />}
-              </span>
-              <div className="absolute inset-0 bg-secondary -translate-x-full transition-transform duration-300 ease-out group-hover:translate-x-0" />
-            </button>
-          </form>
+              </button>
+            </form>
+          </Reveal>
         </div>
       </section>
 

@@ -1,19 +1,17 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
 import useSeo from "../../../hooks/useSeo";
 import SeoHead from "../../../components/SeoHead";
 import PageHero from "../../../components/layout/PageHero";
 import PageShell from "../../../components/layout/PageShell";
 import SectionHeading from "../../../components/layout/SectionHeading";
-import ServiceCard from "../../../components/ServiceCard";
+import ServiceGrid from "../../../components/services/ServiceGrid";
 import backgroundImage from "../../../assets_optimized/images/servicebg.webp";
 
 const DeepCleaning = () => {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const navigate = useNavigate();
   const seo = useSeo("/deep-cleaning-services-in-dubai");
 
   useEffect(() => {
@@ -41,10 +39,6 @@ const DeepCleaning = () => {
     fetchServices();
   }, []);
 
-  const handleServiceClick = (slug) => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    navigate(`/${slug}`);
-  };
 
   return (
     <PageShell>
@@ -72,29 +66,12 @@ const DeepCleaning = () => {
           subtitle="Thorough, top-to-bottom cleaning for homes, offices, and commercial spaces in Dubai."
         />
 
-        {loading && (
-          <p className="text-center text-gray-600">Loading services...</p>
-        )}
-
-        {error && <p className="text-center text-red-600">{error}</p>}
-
-        {!loading && !error && services.length === 0 && (
-          <p className="text-center text-gray-600">
-            No deep cleaning services available.
-          </p>
-        )}
-
-        {!loading && !error && services.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service) => (
-              <ServiceCard
-                key={service._id}
-                service={service}
-                onClick={() => handleServiceClick(service.slug)}
-              />
-            ))}
-          </div>
-        )}
+        <ServiceGrid
+          services={services}
+          loading={loading}
+          error={error}
+          emptyText="No deep cleaning services available."
+        />
       </section>
     </PageShell>
   );

@@ -38,6 +38,8 @@ export const CTA_LOCATIONS = {
   PRIVACY_PAGE: "privacy_page",
   TERMS_PAGE: "terms_page",
   HELP_CENTER: "help_center",
+  HOME_HERO: "home_hero",
+  CONTACT_PAGE: "contact_page",
 };
 
 /** Which form was submitted (value of `form_name`). */

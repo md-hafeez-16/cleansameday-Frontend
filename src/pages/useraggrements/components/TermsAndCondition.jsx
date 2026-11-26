@@ -1,13 +1,19 @@
+import { useEffect } from "react";
 import { CTA_LOCATIONS, phoneLinkProps } from "../../../utils/tracking";
+import PageHero from "../../../components/layout/PageHero";
+import PageShell from "../../../components/layout/PageShell";
+import Reveal from "../../../components/motion/Reveal";
 
 const TermsAndConditions = () => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
   return (
-    <div className="min-h-screen max-w-7xl mx-auto bg-surface font-marcellus font-medium">
-      <div className="container mx-auto section-padding">
-        <div className="content-card seo-content">
-          <h1 className="text-2xl md:text-3xl text-primary font-semibold mb-6">
-            Terms and Conditions
-          </h1>
+    <PageShell>
+      <PageHero title="Terms and Conditions" breadcrumb={{ label: "Terms and Conditions" }} subtitle="The terms that apply when you book with us." />
+      <section className="section-padding !max-w-4xl">
+        <Reveal className="content-card seo-content md:!p-14">
 
           <h2>1. Introduction</h2>
           <p>
@@ -65,9 +71,9 @@ const TermsAndConditions = () => {
             <br />
             Phone: <a {...phoneLinkProps(CTA_LOCATIONS.TERMS_PAGE)} className="phone-cta">+971 549 936911</a>
           </p>
-        </div>
-      </div>
-    </div>
+        </Reveal>
+      </section>
+    </PageShell>
   );
 };
 

@@ -142,13 +142,13 @@ const ThankYouModal = ({ open, onClose, title, message, details }) => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
+            <div className="absolute inset-0 bg-black/50" onClick={onClose} />
 
             <motion.div
               role="dialog"
               aria-modal="true"
               aria-labelledby="thank-you-title"
-              className="relative w-full max-w-md rounded-2xl bg-white px-6 py-8 sm:px-8 text-center shadow-2xl"
+              className="relative w-full max-w-md rounded-xl bg-white px-6 py-9 sm:px-9 text-center shadow-2xl"
               initial={{ scale: 0.8, y: 30, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.9, y: 20, opacity: 0 }}
@@ -165,13 +165,13 @@ const ThankYouModal = ({ open, onClose, title, message, details }) => {
                 </div>
               </motion.div>
 
-              <h2 id="thank-you-title" className="text-2xl font-bold text-primary mb-3">
+              <h2 id="thank-you-title" className="text-2xl font-bold text-ink mb-3">
                 {title}
               </h2>
               <p className="text-gray-600 leading-relaxed">{message}</p>
 
               {details && (
-                <div className="mt-5 rounded-xl bg-surface px-4 py-3 text-sm text-left text-gray-700 space-y-1">
+                <div className="mt-5 rounded-lg bg-surface px-4 py-3 text-sm text-left text-gray-700 space-y-1">
                   {details}
                 </div>
               )}
@@ -180,7 +180,7 @@ const ThankYouModal = ({ open, onClose, title, message, details }) => {
                 ref={okRef}
                 type="button"
                 onClick={onClose}
-                className="mt-7 w-full rounded-full bg-primary py-3 px-6 font-semibold text-white shadow-md transition hover:bg-secondary hover:text-black focus:outline-none focus-visible:ring-4 focus-visible:ring-secondary/50"
+                className="btn-navy mt-7 w-full"
               >
                 OK
               </button>

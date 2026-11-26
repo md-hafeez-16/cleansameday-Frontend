@@ -12,7 +12,7 @@ import { FaArrowRightLong } from "react-icons/fa6";
 import SeoHead from "../components/SeoHead";
 import PageHero from "../components/layout/PageHero";
 import PageShell from "../components/layout/PageShell";
-import SectionHeading from "../components/layout/SectionHeading";
+import Reveal from "../components/motion/Reveal";
 import { BASE_URL } from "../constants";
 import heroImage from "../assets_optimized/images/servicebg.webp";
 import ThankYouModal from "../components/ThankYouModal";
@@ -122,67 +122,63 @@ const NavBookings = () => {
           title="Book a Cleaning Service"
           breadcrumb={{ label: "Booking" }}
           image={heroImage}
+          subtitle="Fill in your details below and our team will confirm your booking."
         />
 
-        <section className="section-padding pt-8 md:pt-10">
-          <SectionHeading
-            eyebrow="Easy Scheduling"
-            title="Reserve Your Cleaning Appointment"
-            subtitle="Fill in your details below and our team will confirm your booking."
-          />
+        <section className="section-padding pt-10 md:pt-14">
 
-          <div className="max-w-6xl mx-auto grid lg:grid-cols-5 gap-8 items-start">
+          <div className="mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-5">
             {/* Info panel */}
-            <aside className="lg:col-span-2 space-y-6">
-              <div className="content-card bg-primary text-white border-0">
-                <h3 className="text-xl font-semibold mb-4">
+            <aside className="space-y-6 lg:sticky lg:top-24 order-2 lg:col-span-2">
+              <Reveal
+                variant="right"
+                className="rounded-xl bg-primary p-6 text-white md:p-7"
+              >
+                <h3 className="text-xl font-bold !text-white md:text-2xl">
                   Why book with Clean Same Day?
                 </h3>
-                <ul className="space-y-4 text-sm text-white/90">
-                  <li className="flex gap-3">
-                    <FaShieldAlt className="text-secondary shrink-0 mt-0.5" />
-                    Trained, vetted cleaning professionals
-                  </li>
-                  <li className="flex gap-3">
-                    <FaCalendarCheck className="text-secondary shrink-0 mt-0.5" />
-                    Flexible same-day and scheduled bookings
-                  </li>
-                  <li className="flex gap-3">
-                    <FaClock className="text-secondary shrink-0 mt-0.5" />
-                    On-time service across Dubai
-                  </li>
-                  <li className="flex gap-3">
-                    <FaMapMarkerAlt className="text-secondary shrink-0 mt-0.5" />
-                    Homes, offices, and commercial spaces
-                  </li>
+                <ul className="mt-6 space-y-4 text-sm text-white/90">
+                  {[
+                    { icon: FaShieldAlt, text: "Trained, vetted cleaning professionals" },
+                    { icon: FaCalendarCheck, text: "Flexible same-day and scheduled bookings" },
+                    { icon: FaClock, text: "On-time service across Dubai" },
+                    { icon: FaMapMarkerAlt, text: "Homes, offices, and commercial spaces" },
+                  ].map(({ icon: Icon, text }, i) => (
+                    <Reveal as="li" key={text} variant="right" delay={150 + i * 100} className="flex items-center gap-3">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-white/10 text-secondary">
+                        <Icon />
+                      </span>
+                      {text}
+                    </Reveal>
+                  ))}
                 </ul>
-              </div>
+              </Reveal>
 
-              <div className="content-card bg-white">
-                <p className="text-sm text-gray-500 mb-1">Need help booking?</p>
+              <Reveal variant="right" delay={150} className="card p-6">
+                <p className="mb-2 text-sm text-slate-500">Need help booking?</p>
                 <a
                   {...phoneLinkProps(CTA_LOCATIONS.BOOKING_PAGE)}
-                  className="phone-cta flex items-center gap-2 text-primary font-semibold text-lg hover:text-secondary transition-colors"
+                  className="phone-cta group flex items-center gap-3 text-lg font-bold text-primary transition-colors hover:text-secondary"
                 >
-                  <FaPhone className="text-secondary" />
+                  <span className="grid h-9 w-9 place-items-center rounded-md bg-surface text-primary">
+                    <FaPhone />
+                  </span>
                   +971 549 936911
                 </a>
                 <a
                   href="mailto:info@cleansameday.com"
-                  className="block mt-2 text-sm text-gray-600 hover:text-primary transition-colors"
+                  className="mt-3 block text-sm text-slate-500 transition-colors hover:text-primary"
                 >
                   info@cleansameday.com
                 </a>
-              </div>
+              </Reveal>
             </aside>
 
             {/* Booking form */}
-            <div className="lg:col-span-3 content-card">
-              <form onSubmit={handleSubmit} className="space-y-6">
+            <Reveal className="content-card order-1 lg:col-span-3">
+              <form onSubmit={handleSubmit} className="space-y-8">
                 <div>
-                  <h3 className="text-lg font-semibold text-primary mb-4 pb-2 border-b border-gray-100">
-                    Your details
-                  </h3>
+                  <h3 className="form-section-title">Your details</h3>
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="firstName" className="form-label">
@@ -244,9 +240,7 @@ const NavBookings = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-semibold text-primary mb-4 pb-2 border-b border-gray-100">
-                    Service & schedule
-                  </h3>
+                  <h3 className="form-section-title">Service & schedule</h3>
                   <div className="space-y-4">
                     <div>
                       <label htmlFor="service" className="form-label">
@@ -302,9 +296,7 @@ const NavBookings = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-semibold text-primary mb-4 pb-2 border-b border-gray-100">
-                    Service address
-                  </h3>
+                  <h3 className="form-section-title">Service address</h3>
                   <div className="grid md:grid-cols-2 gap-4">
                     <div className="md:col-span-2">
                       <label htmlFor="addressLine1" className="form-label">
@@ -322,7 +314,7 @@ const NavBookings = () => {
                     </div>
                     <div className="md:col-span-2">
                       <label htmlFor="addressLine2" className="form-label">
-                        Address Line 2 <span className="text-gray-400 font-normal">(optional)</span>
+                        Address Line 2 <span className="font-normal text-slate-400">(optional)</span>
                       </label>
                       <input
                         type="text"
@@ -409,16 +401,19 @@ const NavBookings = () => {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="relative w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-primary text-white rounded-xl overflow-hidden group font-semibold disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="btn-primary w-full !py-3.5"
                 >
-                  <span className="relative z-10 flex items-center gap-2 transition-colors duration-300 group-hover:text-black">
-                    {submitting ? "Submitting..." : "Confirm Booking"}
-                    {!submitting && <FaArrowRightLong />}
-                  </span>
-                  <div className="absolute inset-0 bg-secondary -translate-x-full transition-transform duration-300 ease-out group-hover:translate-x-0" />
+                  {submitting && (
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink/20 border-t-ink" />
+                  )}
+                  {submitting ? "Submitting..." : "Confirm Booking"}
+                  {!submitting && <FaArrowRightLong />}
                 </button>
+                <p className="text-center text-xs text-slate-400">
+                  We&apos;ll call you to confirm the details before your appointment.
+                </p>
               </form>
-            </div>
+            </Reveal>
           </div>
         </section>
       </PageShell>
